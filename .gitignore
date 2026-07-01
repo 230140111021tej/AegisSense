@@ -1,0 +1,21 @@
+# Logs
+*.log
+*.jou
+*.tmp
+
+# Simulation
+*.vcd
+*.wlf
+*.fsdb
+
+# Python
+__pycache__/
+*.pyc
+
+# Backup files
+*.bak
+*.swp
+
+# OS files
+.DS_Store
+Thumbs.db
