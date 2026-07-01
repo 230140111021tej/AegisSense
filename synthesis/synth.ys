@@ -1,0 +1,87 @@
+# -----------------------------
+# Read RTL
+# -----------------------------
+
+read_verilog -sv rtl/bus/address_decoder.sv
+read_verilog -sv rtl/bus/register_bank.sv
+read_verilog -sv rtl/bus/apb_slave.sv
+read_verilog -sv rtl/bus/apb_subsystem.sv
+
+read_verilog -sv rtl/sensor/sensor_interface.sv
+read_verilog -sv rtl/sensor/sample_fifo.sv
+read_verilog -sv rtl/sensor/window_buffer.sv
+
+read_verilog -sv rtl/processing/feature_extractor.sv
+read_verilog -sv rtl/processing/energy_calculator.sv
+read_verilog -sv rtl/processing/variance_calculator.sv
+read_verilog -sv rtl/processing/rms_accumulator.sv
+read_verilog -sv rtl/processing/zero_crossing_detector.sv
+read_verilog -sv rtl/processing/feature_engine.sv
+
+read_verilog -sv rtl/control/adaptive_threshold_engine.sv
+read_verilog -sv rtl/control/event_detector.sv
+
+read_verilog -sv rtl/top/feature_pipeline.sv
+read_verilog -sv rtl/top/aegis_top.sv
+
+
+# -----------------------------
+# Top module
+# -----------------------------
+
+hierarchy -top aegis_top
+
+
+# -----------------------------
+# Synthesis
+# -----------------------------
+
+proc
+fsm
+memory
+opt
+
+flatten
+
+techmap
+opt
+
+
+# -----------------------------
+# Map Flip-Flops
+# -----------------------------
+
+dfflibmap \
+-liberty ~/pdks/NangateOpenCellLibrary/Front_End/Liberty/NLDM/NangateOpenCellLibrary_typical.lib
+
+
+# -----------------------------
+# Map Logic
+# -----------------------------
+
+abc \
+-liberty ~/pdks/NangateOpenCellLibrary/Front_End/Liberty/NLDM/NangateOpenCellLibrary_typical.lib
+
+
+opt_clean
+
+
+# -----------------------------
+# Reports
+# -----------------------------
+
+stat \
+-liberty ~/pdks/NangateOpenCellLibrary/Front_End/Liberty/NLDM/NangateOpenCellLibrary_typical.lib
+
+check
+
+
+# -----------------------------
+# Outputs
+# -----------------------------
+
+write_verilog synthesis/aegis_netlist.v
+
+tee -o synthesis/statistics.txt \
+stat \
+-liberty ~/pdks/NangateOpenCellLibrary/Front_End/Liberty/NLDM/NangateOpenCellLibrary_typical.lib
