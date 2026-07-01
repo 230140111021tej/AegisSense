@@ -1,0 +1,65 @@
+
+20. Printing statistics.
+
+=== aegis_top ===
+
+        +----------------------------Count including submodules.
+        |        +-------------------Area including submodules.
+        |        |        +----------Local count, excluding submodules.
+        |        |        |        +-Local area, excluding submodules.
+        |        |        |        | 
+     3094        -     3094        - wires
+     3105        -     3105        - wire bits
+      275        -      275        - public wires
+      286        -      286        - public wire bits
+        5        -        5        - ports
+       16        -       16        - port bits
+        -        -        -        - memories
+        -        -        -        - memory bits
+        -        -        -        - processes
+     2268 4.72E+03     2268 4.72E+03 cells
+       86   91.504       86   91.504   AND2_X1
+        5     6.65        5     6.65   AND3_X1
+       15    23.94       15    23.94   AND4_X1
+        4    9.576        4    9.576   AOI211_X2
+      120   127.68      120   127.68   AOI21_X1
+        1    1.862        1    1.862   AOI21_X2
+        1    1.596        1    1.596   AOI221_X1
+        1    2.926        1    2.926   AOI221_X2
+       12   25.536       12   25.536   AOI222_X1
+       75    99.75       75    99.75   AOI22_X1
+      114   90.972      114   90.972   BUF_X1
+        8    8.512        8    8.512   BUF_X2
+        5     9.31        5     9.31   BUF_X4
+       14   11.172       14   11.172   CLKBUF_X1
+        2    2.128        2    2.128   CLKBUF_X2
+       38   202.16       38   202.16   DFFR_X1
+      192  868.224      192  868.224   DFF_X1
+      270  1149.12      270  1149.12   FA_X1
+      322   856.52      322   856.52   HA_X1
+      189  100.548      189  100.548   INV_X1
+        1    0.798        1    0.798   INV_X2
+        1    2.394        1    2.394   INV_X8
+      217  404.054      217  404.054   MUX2_X1
+       64   51.072       64   51.072   NAND2_X1
+       31   32.984       31   32.984   NAND3_X1
+       24    31.92       24    31.92   NAND4_X1
+      167  133.266      167  133.266   NOR2_X1
+       20    21.28       20    21.28   NOR3_X1
+        9    11.97        9    11.97   NOR4_X1
+        4    9.576        4    9.576   NOR4_X2
+        1    2.394        1    2.394   OAI211_X2
+       77   81.928       77   81.928   OAI21_X1
+       13   20.748       13   20.748   OAI221_X1
+        4     5.32        4     5.32   OAI22_X1
+        1    2.394        1    2.394   OAI22_X2
+       63   67.032       63   67.032   OR2_X1
+       12    15.96       12    15.96   OR3_X1
+        4    6.384        4    6.384   OR4_X1
+        1    1.862        1    1.862   OR4_X2
+       53   84.588       53   84.588   XNOR2_X1
+       27   43.092       27   43.092   XOR2_X1
+
+   Chip area for module '\aegis_top': 4720.702000
+     of which used for sequential elements: 1070.384000 (22.67%)
+
